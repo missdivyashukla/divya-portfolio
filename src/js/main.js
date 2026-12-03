@@ -96,7 +96,8 @@ function observeReveals(){
 }
 
 /* ---------- cat: purr, chaser, rain, lonely tab ---------- */
-var purrs=0;try{purrs=parseInt(localStorage.getItem('purrs')||'0',10)||0}catch(e){}
+/* purr count is per page view: every load or refresh starts at 0 */
+var purrs=0;try{localStorage.removeItem('purrs')}catch(e){}
 var purrN=$('#purrN');purrN.textContent=purrs;
 /* ---------- cat sounds (play only after a click; mute is remembered) ---------- */
 var SOUNDS={pet:'assets/cat-pet.mp3',giggle:null},sndEls={},muted=false;
@@ -118,7 +119,7 @@ function purrSound(){playSound('pet',.6)}
 })();
 var catbtn=$('#catbtn'),catimg=$('#catimg');
 catbtn.addEventListener('click',function(){
-  purrs++;purrN.textContent=purrs;try{localStorage.setItem('purrs',String(purrs))}catch(e){}
+  purrs++;purrN.textContent=purrs;
   purrSound();if(!rainBusy)giggle(1400);catbtn.classList.remove('purr');void catbtn.offsetWidth;catbtn.classList.add('purr');
 });
 window.addEventListener('pointermove',function(e){
@@ -425,7 +426,7 @@ function heroSay(){
   hb.textContent=HERO_LINES[i];hb.classList.add('on');clearTimeout(hbT);hbT=setTimeout(function(){hb.classList.remove('on')},2400);
 }
 var hw=$('#herowrap');
-hw.addEventListener('mouseenter',heroSay);hw.addEventListener('click',function(){heroSay();playSound('pet',.5)});hw.addEventListener('focus',heroSay);
+hw.addEventListener('mouseenter',heroSay);hw.addEventListener('click',heroSay);hw.addEventListener('focus',heroSay);
 
 /* ---------- copy email (home CTA) ---------- */
 $('#copyHomeMail').addEventListener('click',function(){
